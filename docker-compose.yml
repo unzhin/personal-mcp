@@ -1,0 +1,32 @@
+services:
+  personal.task:
+    build: ./personal.task
+    container_name: personal.task
+    ports:
+      - "3456:3456"
+    environment:
+      PORT: 3456
+      PG_HOST: host.docker.internal
+      PG_PORT: 5432
+      PG_USER: ss
+      PG_PASSWORD: ss
+      PG_DB: ss
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  personal.calendar:
+    build: ./personal.calendar
+    container_name: personal.calendar
+    ports:
+      - "3457:3457"
+    environment:
+      PORT: 3457
+      PG_HOST: host.docker.internal
+      PG_PORT: 5432
+      PG_USER: ss
+      PG_PASSWORD: ss
+      PG_DB: ss
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
